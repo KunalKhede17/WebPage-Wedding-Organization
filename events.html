@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunal Khede Wedding Organization</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .event-hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+        }
+        
+        .event-category {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .event-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: var(--gold-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .timeline-item {
+            padding: 20px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .timeline-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .timeline::before {
+            content: ' ';
+            height: 20px;
+            position: absolute;
+            width: 20px;
+            background: var(--gold-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--gold-color);
+            top: 25px;
+            right: -10px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--gold-color);
+            top: 25px;
+            left: -10px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .event-package {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+        
+        .event-package:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .package-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold-color);
+            color: var(--dark-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-crown"></i>  Kunal Khede Wedding Organization
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#packages">Packages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="events.html">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pose-gallery.html">Poses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="event-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center text-white">
+                    <h1 class="display-3 mb-4">Special <span class="highlight">Events</span></h1>
+                    <p class="lead mb-5">Creating unforgettable memories for your most important celebrations</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="#weddings" class="btn btn-primary btn-lg">Weddings</a>
+                        <a href="#birthdays" class="btn btn-outline-light btn-lg">Birthdays</a>
+                        <a href="#sangeet" class="btn btn-outline-light btn-lg">Sangeet</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Events -->
+    <section id="weddings" class="py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Wedding Photography</h2>
+                    <p class="lead">Capturing the magic of your special day with elegance and artistry</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="event-category">
+                        <div class="d-flex align-items-center mb-4">
+                            <i class="fas fa-ring fa-3x text-primary me-3"></i>
+                            <div>
+                                <h3>Traditional Weddings</h3>
+                                <p class="mb-0">Preserving cultural heritage through timeless photography</p>
+                            </div>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Ceremony coverage from start to finish</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Family group shots and portraits</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Detail shots of decor and attire</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Candid moments and emotions</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Reception and dance floor coverage</li>
+                        </ul>
+                        <div class="mt-4">
+                            <button class="btn btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="event-category">
+                        <div class="d-flex align-items-center mb-4">
+                            <i class="fas fa-heart fa-3x text-primary me-3"></i>
+                            <div>
+                                <h3>Modern Weddings</h3>
+                                <p class="mb-0">Contemporary styling with creative and artistic approaches</p>
+                            </div>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Creative composition and angles</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Fashion-forward portrait styles</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Drone photography for aerial shots</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Video highlights included</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Same-day slideshow</li>
+                        </ul>
+                        <div class="mt-4">
+                            <button class="btn btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Birthday Events -->
+    <section id="birthdays" class="py-5 bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Birthday Celebrations</h2>
+                    <p class="lead">Making every milestone birthday truly memorable</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="event-package">
+                        <div class="position-relative">
+                            <img src="https://www.makeblock.com/cdn/shop/articles/birthday_1200x1200.webp?v=1690972339" alt="Kids Birthday" class="img-fluid" style="height: 250px; object-fit: cover;">
+                            <div class="package-badge">Popular</div>
+                        </div>
+                        <div class="p-4">
+                            <h4>Kids Birthday Party</h4>
+                            <p>Fun and playful photography for children's birthday parties. We capture the joy, laughter, and excitement of kids celebrating with family and friends.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> 3 hours party coverage</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> 150 edited photos</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Cake cutting moments</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Games and activities</li>
+                            </ul>
+                            <h5 class="text-primary">₹6000</h5>
+                            <button class="btn btn-primary w-100 mt-3">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="event-package">
+                        <div class="position-relative">
+                            <img src="https://www.fiestroevents.com/uploads/24/09/090924172585976966de87b9b1e3a.jpg" alt="Adult Birthday" class="img-fluid" style="height: 250px; object-fit: cover;">
+                        </div>
+                        <div class="p-4">
+                            <h4>Wedding Photography</h4>
+                            <p>Elegant and sophisticated photography for adult birthday celebrations. Perfect for milestone birthdays and special gatherings.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> 4 hours event coverage</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> 200 edited photos</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Formal portraits</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Group shots and candid moments</li>
+                            </ul>
+                            <h5 class="text-primary">₹20000</h5>
+                            <button class="btn btn-primary w-100 mt-3">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="event-package">
+                        <div class="position-relative">
+                            <img src="https://media.flytographer.com/uploads/2023/02/1-photoshoot-poses-vacation-photographer-flytographer.jpeg" alt="Milestone Birthday" class="img-fluid" style="height: 250px; object-fit: cover;">
+                        </div>
+                        <div class="p-4">
+                            <h4> Photography Family</h4>
+                            <p>Commemorating life's major milestones with premium photography services. Ideal for 50th, 60th, 70th, and beyond.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> 6 hours comprehensive coverage</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> 300 edited photos</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Professional retouching</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Premium album design</li>
+                            </ul>
+                            <h5 class="text-primary">₹18000</h5>
+                            <button class="btn btn-primary w-100 mt-3">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+      
+  
+  
+  
+    <!-- Footer -->
+    <footer class="bg-light text-dark py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4><i class="fas fa-crown me-2"></i>Kunal Khede Wedding Organization</h4>
+                    <p>Capturing life's precious moments with elegance and artistry. Professional photography services for weddings, birthdays, sangeet, and special celebrations.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-dark me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-dark me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-dark me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-dark"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-dark">Wedding Photography</a></li>
+                        <li><a href="#" class="text-dark">Birthday Shoots</a></li>
+                        <li><a href="#" class="text-dark">Sangeet Events</a></li>
+                        <li><a href="#" class="text-dark">Portrait Sessions</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-dark">Home</a></li>
+                        <li><a href="index.html#gallery" class="text-dark">Gallery</a></li>
+                        <li><a href="index.html#packages" class="text-dark">Packages</a></li>
+                        <li><a href="index.html#contact" class="text-dark">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> Davv Takshila Parisar, Indore, Madhya Pradesh 452001</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +91 8319340432</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> kunalkhede756@gmail.com</li>
+                        <li class="mb-2"><i class="fab fa-instagram me-2"></i> @kunalkhede756</li>
+                    </ul>
+                    <div class="mt-3">
+                        <a href="https://instagram.com/luxurystudio" target="_blank" class="btn btn-instagram">
+                            <i class="fab fa-instagram me-2"></i>Follow on Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; Kunal Khede Wedding Organization 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

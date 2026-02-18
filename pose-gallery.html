@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunal Khede Wedding Organization</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .pose-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pose-category {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .pose-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .pose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .pose-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .pose-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .pose-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .pose-item:hover .pose-image {
+            transform: scale(1.1);
+        }
+        
+        .pose-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .pose-item:hover .pose-overlay {
+            opacity: 1;
+        }
+        
+        .pose-info {
+            padding: 20px;
+        }
+        
+        .pose-info h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .pose-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .pose-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .pose-tag {
+            background: var(--secondary-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            background: #f8f9fa;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .pose-modal .modal-content {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .pose-modal .modal-body {
+            padding: 0;
+        }
+        
+        .modal-pose-image {
+            width: 100%;
+            height: 60vh;
+            object-fit: cover;
+        }
+        
+        .modal-pose-info {
+            padding: 25px;
+        }
+        
+        .pose-instructions {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .pose-instructions h5 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .instruction-steps {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .instruction-steps li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .instruction-steps li:last-child {
+            border-bottom: none;
+        }
+        
+        .step-number {
+            background: var(--secondary-color);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .pose-stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-item h3 {
+            color: var(--gold-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-item p {
+            margin: 0;
+            color: #666;
+        }
+        
+        .pose-tips {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+        
+        .pose-tips h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .pose-tips ul {
+            padding-left: 20px;
+        }
+        
+        .pose-tips li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-crown"></i> Kunal Khede Wedding Organization
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="events.html">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="pose-gallery.html">Poses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#packages">Packages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pose-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center text-white">
+                    <h1 class="display-3 mb-4">Premium <span class="highlight">Photo Poses</span></h1>
+                    <p class="lead mb-5">Master the art of posing with our curated collection of professional photography poses</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="#portrait-poses" class="btn btn-light btn-lg">Portrait Poses</a>
+                        <a href="#couple-poses" class="btn btn-primary btn-lg">Couple Poses</a>
+                        <a href="#family-poses" class="btn btn-outline-light btn-lg">Family Poses</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Tips Section -->
+    <section class="pose-tips">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h3 class="text-center mb-4"><i class="fas fa-lightbulb me-2"></i>Photography Tips for Perfect Poses</h3>
+                    <ul>
+                        <li><strong>Relax and breathe:</strong> Take deep breaths to relax your muscles and feel comfortable</li>
+                        <li><strong>Find your best angle:</strong> Tilt your head slightly and find your most flattering angle</li>
+                        <li><strong>Engage with the camera:</strong> Make eye contact or look slightly away for a natural look</li>
+                        <li><strong>Use your hands:</strong> Position your hands naturally to avoid awkward positioning</li>
+                        <li><strong>Dress appropriately:</strong> Wear clothes that complement your pose and setting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-4">
+                    <h2 class="section-title">Browse by Category</h2>
+                    <p class="lead">Find the perfect pose for your next photoshoot</p>
+                </div>
+                <div class="col-12">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All Poses</button>
+                       
+                        <button class="filter-btn" data-filter="couple">Couple</button>
+                        <button class="filter-btn" data-filter="wedding">Wedding</button>
+                        <button class="filter-btn" data-filter="family">Family</button>
+                     
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pose Gallery -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="pose-grid" id="poseGrid">
+                <!-- Portrait Poses -->
+                <div class="pose-item" data-category="portrait">
+                    <div class="pose-image-container">
+                        <img src="https://www.shutterstock.com/shutterstock/videos/3714993333/thumb/1.jpg?ip=x480" alt="Classic Portrait Pose" class="pose-image">
+                        <div class="pose-overlay">
+                            <button class="btn btn-light" onclick="openPoseModal(1)">View Details</button>
+                        </div>
+                    </div>
+                    <div class="pose-info">
+                        <h4>Photo Poses</h4>
+                        <p>Timeless headshot with natural lighting and professional composition</p>
+                        <div class="pose-tags">
+                            <span class="pose-tag">Portrait</span>
+                            <span class="pose-tag">Professional</span>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <div class="pose-item" data-category="couple">
+                    <div class="pose-image-container">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsBGi9GX378TdEWS60iEdiRZsLRPGsOh-hgA&s" alt="Couple Pose" class="pose-image">
+                        <div class="pose-overlay">
+                            <button class="btn btn-light" onclick="openPoseModal(2)">View Details</button>
+                        </div>
+                    </div>
+                    <div class="pose-info">
+                        <h4>Romantic Embrace</h4>
+                        <p>Intimate couple pose with natural connection and eye contact</p>
+                        <div class="pose-tags">
+                            <span class="pose-tag">Couple</span>
+                            <span class="pose-tag">Romantic</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pose-item" data-category="wedding">
+                    <div class="pose-image-container">
+                        <img src="https://afar.brightspotcdn.com/dims4/default/b9e88ec/2147483647/strip/false/crop/2000x1333+0+0/resize/1486x990!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F60%2F20%2F7e3b7d7ca7556c4f05a94b7e8321%2Foriginal-indian-wedding-ritual-henna.jpg" alt="Wedding Pose" class="pose-image">
+                        <div class="pose-overlay">
+                            <button class="btn btn-light" onclick="openPoseModal(3)">View Details</button>
+                        </div>
+                    </div>
+                    <div class="pose-info">
+                        <h4>Traditional Wedding</h4>
+                        <p>Classic wedding pose with formal attire and elegant positioning</p>
+                        <div class="pose-tags">
+                            <span class="pose-tag">Wedding</span>
+                            <span class="pose-tag">Traditional</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pose-item" data-category="family">
+                    <div class="pose-image-container">
+                        <img src="https://media.istockphoto.com/id/2158853819/photo/happy-family-embracing-in-nature.jpg?s=612x612&w=0&k=20&c=EHRo4237ZBdKJwCzFm3r90OUriXNMTvtwZGZh1-2RIs=" alt="Family Pose" class="pose-image">
+                        <div class="pose-overlay">
+                            <button class="btn btn-light" onclick="openPoseModal(4)">View Details</button>
+                        </div>
+                    </div>
+                    <div class="pose-info">
+                        <h4>Family Group</h4>
+                        <p>Coordinated family pose with natural arrangement and expressions</p>
+                        <div class="pose-tags">
+                            <span class="pose-tag">Family</span>
+                            <span class="pose-tag">Group</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pose-item" data-category="candid">
+                    <div class="pose-image-container">
+                        <img src="https://www.edgemagazine.net/wp-content/uploads/2019/07/polegatto.jpg" alt="Candid Pose" class="pose-image">
+                        <div class="pose-overlay">
+                            <button class="btn btn-light" onclick="openPoseModal(5)">View Details</button>
+                        </div>
+                    </div>
+                    <div class="pose-info">
+                        <h4>Natural Moment</h4>
+                        <p>Unposed, natural shot capturing genuine emotions and interactions</p>
+                        <div class="pose-tags">
+                            <span class="pose-tag">Candid</span>
+                            <span class="pose-tag">Natural</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pose-item" data-category="outdoor">
+                    <div class="pose-image-container">
+                        <img src="https://static.vecteezy.com/system/resources/thumbnails/058/182/350/small/scenic-mountain-landscape-with-a-wooden-pathway-through-lush-greenery-under-a-bright-sky-photo.jpg" alt="Outdoor Pose" class="pose-image">
+                        <div class="pose-overlay">
+                            <button class="btn btn-light" onclick="openPoseModal(6)">View Details</button>
+                        </div>
+                    </div>
+                    <div class="pose-info">
+                        <h4>Scenic Outdoor</h4>
+                        <p>Beautiful outdoor pose with natural scenery as backdrop</p>
+                        <div class="pose-tags">
+                            <span class="pose-tag">Outdoor</span>
+                            <span class="pose-tag">Nature</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pose-item" data-category="indoor">
+                    <div class="pose-image-container">
+                        <img src="https://images.stockcake.com/public/0/f/b/0fbd9193-d4ef-42ef-ab4f-a5437226054a_large/elegant-indoor-garden-stockcake.jpg" alt="Indoor Pose" class="pose-image">
+                        <div class="pose-overlay">
+                            <button class="btn btn-light" onclick="openPoseModal(7)">View Details</button>
+                        </div>
+                    </div>
+                    <div class="pose-info">
+                        <h4>Elegant Indoor</h4>
+                        <p>Stylish indoor pose with controlled lighting and setting</p>
+                        <div class="pose-tags">
+                            <span class="pose-tag">Indoor</span>
+                            <span class="pose-tag">Elegant</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pose-item" data-category="portrait">
+                    <div class="pose-image-container">
+                        <img src="https://images.hindustantimes.com/auto/img/2023/06/07/600x338/2024_Kawasaki_Ninja_ZX-6R_1_1686155217427_1686155220417.jpg" alt="Profile Pose" class="pose-image">
+                        <div class="pose-overlay">
+                            <button class="btn btn-light" onclick="openPoseModal(8)">View Details</button>
+                        </div>
+                    </div>
+                    <div class="pose-info">
+                        <h4>Profile Shot</h4>
+                        <p>Side profile pose highlighting facial features and bone structure</p>
+                        <div class="pose-tags">
+                            <span class="pose-tag">Portrait</span>
+                            <span class="pose-tag">Profile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pose Categories -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Pose Categories</h2>
+                    <p class="lead">Explore different styles and techniques</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="pose-category">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-user fa-2x text-primary me-3"></i>
+                            <h4>Portrait Poses</h4>
+                        </div>
+                        <p>Perfect for individual headshots, professional portraits, and personal branding photos.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check-circle text-success me-2"></i> Headshots and profile shots</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i> Professional business portraits</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i> Personal branding photos</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="pose-category">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-heart fa-2x text-primary me-3"></i>
+                            <h4>Couple Poses</h4>
+                        </div>
+                        <p>Intimate and romantic poses that capture the connection between partners.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check-circle text-success me-2"></i> Romantic embraces</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i> Playful interactions</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i> Intimate moments</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="pose-category">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-users fa-2x text-primary me-3"></i>
+                            <h4>Family Poses</h4>
+                        </div>
+                        <p>Coordinated poses that showcase family bonds and connections.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check-circle text-success me-2"></i> Group arrangements</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i> Generational poses</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i> Fun family moments</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pose Modal -->
+    <div class="modal fade pose-modal" id="poseModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="poseModalTitle">Pose Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalPoseImage" src="" alt="Pose" class="modal-pose-image">
+                    <div class="modal-pose-info">
+                        <h4 id="modalPoseName">Pose Name</h4>
+                        <p id="modalPoseDescription">Pose description will appear here.</p>
+                        
+                        <div class="pose-instructions">
+                            <h5><i class="fas fa-clipboard-list me-2"></i>How to Pose</h5>
+                            <ol class="instruction-steps" id="poseInstructions">
+                                <!-- Instructions will be populated dynamically -->
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="display-5 mb-4">Ready to Master These Poses?</h2>
+                    <p class="lead mb-4">Book a session with our professional photographers and bring these poses to life</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="index.html#contact" class="btn btn-light btn-lg">Book a Session</a>
+                        <a href="events.html" class="btn btn-outline-light btn-lg">View Our Services</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-light text-dark py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4><i class="fas fa-crown me-2"></i>Kunal Khede Wedding Organization</h4>
+                    <p>Capturing life's precious moments with elegance and artistry. Professional photography services for weddings, birthdays, sangeet, and special celebrations.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-dark me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-dark me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-dark me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-dark"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-dark">Wedding Photography</a></li>
+                        <li><a href="#" class="text-dark">Birthday Shoots</a></li>
+                        <li><a href="#" class="text-dark">Sangeet Events</a></li>
+                        <li><a href="#" class="text-dark">Portrait Sessions</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-dark">Home</a></li>
+                        <li><a href="events.html" class="text-dark">Events</a></li>
+                        <li><a href="index.html#packages" class="text-dark">Packages</a></li>
+                        <li><a href="index.html#contact" class="text-dark">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> Davv Takshila Parisar, Indore, Madhya Pradesh 452001</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +91 8319340432</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> kunalkhede756@gmail.com</li>
+                        <li class="mb-2"><i class="fab fa-instagram me-2"></i> @kunalkhede756</li>
+                    </ul>
+                    <div class="mt-3">
+                        <a href="https://instagram.com/luxurystudio" target="_blank" class="btn btn-instagram">
+                            <i class="fab fa-instagram me-2"></i>Follow on Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; Kunal Khede Wedding Organization 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+    <script>
+    
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const poseItems = document.querySelectorAll('.pose-item');
+                
+                poseItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        item.style.animation = 'fadeInUp 0.5s ease';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Open pose modal
+        function openPoseModal(poseId) {
+            const pose = poses.find(p => p.id === poseId);
+            if (!pose) return;
+            
+            // Update modal content
+            document.getElementById('modalPoseImage').src = pose.image;
+            document.getElementById('modalPoseName').textContent = pose.name;
+            document.getElementById('modalPoseDescription').textContent = pose.description;
+            document.getElementById('poseModalTitle').textContent = pose.name;
+            
+            // Update instructions
+            const instructionsList = document.getElementById('poseInstructions');
+            instructionsList.innerHTML = '';
+            pose.instructions.forEach((instruction, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span class="step-number">${index + 1}</span>${instruction}`;
+                instructionsList.appendChild(li);
+            });
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('poseModal'));
+            modal.show();
+        }
+
+        // Add hover effects to pose items
+        document.querySelectorAll('.pose-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Initialize tooltips
+        document.addEventListener('DOMContentLoaded', function() {
+            const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+            tooltips.forEach(tooltip => {
+                new bootstrap.Tooltip(tooltip);
+            });
+        });
+    </script>
+</body>
+</html>
